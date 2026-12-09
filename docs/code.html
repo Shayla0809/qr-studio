@@ -1,0 +1,797 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>码匠 QRStudio — 免登录域名二维码生成与美化</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#0F172A',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#006948',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00855D',
+        'light-on-primary-container': '#F5FFF7',
+        'light-secondary': '#565E74',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DAE2FD',
+        'light-on-secondary-container': '#131B2E',
+        'light-tertiary': '#9B3E3B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BA5551',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FBF5',
+        'light-on-background': '#171D19',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#D5DCD6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF5EF',
+        'light-surface-container': '#E9EFE9',
+        'light-surface-container-high': '#E4EAE4',
+        'light-surface-container-highest': '#DEE4DE',
+        'light-on-surface': '#171D19',
+        'light-surface-variant': '#D8E6DC',
+        'light-on-surface-variant': '#3D4A42',
+        'light-outline': '#6D7A72',
+        'light-outline-variant': '#BCCAC0',
+        'light-inverse-surface': '#2C322E',
+        'light-inverse-on-surface': '#ECF2EC',
+        'light-inverse-primary': '#68DBA9',
+        'dark-primary': '#68DBA9',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#25A475',
+        'dark-on-primary-container': '#002114',
+        'dark-secondary': '#BEC6E0',
+        'dark-on-secondary': '#283044',
+        'dark-secondary-container': '#3F465C',
+        'dark-on-secondary-container': '#DAE2FD',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#601214',
+        'dark-tertiary-container': '#DD706B',
+        'dark-on-tertiary-container': '#2A2A2A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1511',
+        'dark-on-background': '#DEE4DE',
+        'dark-surface': '#0F1511',
+        'dark-surface-dim': '#0F1511',
+        'dark-surface-bright': '#343B37',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#171D19',
+        'dark-surface-container': '#1B211D',
+        'dark-surface-container-high': '#252B28',
+        'dark-surface-container-highest': '#303632',
+        'dark-on-surface': '#DEE4DE',
+        'dark-surface-variant': '#3D4A42',
+        'dark-on-surface-variant': '#BCCAC0',
+        'dark-outline': '#87948B',
+        'dark-outline-variant': '#3D4A42',
+        'dark-inverse-surface': '#DEE4DE',
+        'dark-inverse-on-surface': '#2C322E',
+        'dark-inverse-primary': '#006C4A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    body {
+      font-family: "Geist", "Noto Sans SC", sans-serif;
+    }
+    .font-headline {
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+    }
+    .font-mono {
+      font-family: "Geist Mono", "Noto Sans SC", monospace;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-4 flex items-center justify-between gap-4">
+        <a href="#" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">码匠 QRStudio</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">无需登录 · 本地即时生成</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Hero Workbench Section -->
+      <section class="w-full py-12 lg:py-16">
+        <div class="max-w-[1200px] mx-auto px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left Column: Headline + Domain Input + Generate CTA -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="flex flex-col gap-4">
+                <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+                  输入域名，即刻生成高清二维码
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                  打开网页即可使用，无需注册或登录。在左侧输入您的网站域名并点击生成，右侧实时预览二维码，支持自由美化配色与码点风格，点击下载直接保存高清图片。
+                </p>
+              </div>
+
+              <!-- Input + Generate Form -->
+              <form id="qr-form" class="flex flex-col gap-4 p-6 rounded-lg bg-light-surface border border-light-outline-variant shadow-sm" novalidate>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2 flex-1">
+                    <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">目标域名或网址</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-light-on-surface-variant text-title-lg pointer-events-none">language</span>
+                      <input id="domain-input" type="url" value="https://studio.qrmaker.cn" placeholder="输入域名，例如 studio.qrmaker.cn" inputmode="url" aria-describedby="domain-input-hint" class="w-full pl-12 pr-4 py-3.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none transition-colors duration-state-change">
+                    </div>
+                  </label>
+
+                  <!-- COMPONENT: button-primary -->
+                  <button id="generate-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                    <span data-design-text-token="label-lg">生成二维码</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <span id="domain-input-hint" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">
+                    自动补全 https:// 协议，支持任意顶级域名与子路径
+                  </span>
+                  <span id="domain-error" role="alert" data-design-text-token="label-sm" class="hidden font-body text-label-sm text-light-error">
+                    请输入有效的域名或网址
+                  </span>
+                </div>
+
+                <!-- Quick Domain Samples -->
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-light-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">常用示例：</span>
+                  <button type="button" data-sample-domain="https://studio.qrmaker.cn" class="sample-domain-btn px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-mono text-label-sm border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">studio.qrmaker.cn</span>
+                  </button>
+                  <button type="button" data-sample-domain="https://menu.kafei.cn/table-08" class="sample-domain-btn px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-mono text-label-sm border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">menu.kafei.cn/table-08</span>
+                  </button>
+                  <button type="button" data-sample-domain="https://docs.devcraft.io" class="sample-domain-btn px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface font-mono text-label-sm border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">docs.devcraft.io</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Column: QR Code Preview + Download & Beautify Actions -->
+            <div class="lg:col-span-5">
+              <!-- COMPONENT: card-action -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-5 p-6 rounded-lg bg-light-surface border border-light-outline-variant shadow-sm">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0" aria-hidden="true"></span>
+                    <h2 id="preview-domain-label" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface truncate">
+                      https://studio.qrmaker.cn
+                    </h2>
+                  </div>
+                  <span id="qr-meta-badge" data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant shrink-0 tabular-nums">
+                    容错 M · 640px
+                  </span>
+                </header>
+
+                <!-- QR Canvas Container -->
+                <div class="flex flex-col items-center justify-center gap-3 p-6 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <div id="qr-frame" class="p-4 rounded-md bg-light-surface shadow-sm border border-light-outline-variant flex flex-col items-center gap-2">
+                    <canvas id="qr-canvas" width="240" height="240" class="w-60 h-60 block rounded-sm" aria-label="生成的域名二维码"></canvas>
+                    <p id="qr-caption-preview" data-design-text-token="label-sm" class="hidden font-body text-label-sm text-light-on-surface text-center"></p>
+                  </div>
+                </div>
+
+                <!-- Action Buttons Below QR Code: Download & Beautify -->
+                <footer class="grid grid-cols-2 gap-3">
+                  <!-- COMPONENT: button-with-icon -->
+                  <button id="download-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-ink text-on-ink font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-lg">下载保存</span>
+                  </button>
+
+                  <!-- COMPONENT: button-secondary -->
+                  <button id="beautify-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">palette</span>
+                    <span data-design-text-token="label-lg">美化二维码</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Practical Scenarios Section -->
+      <section class="w-full py-10 border-t border-light-outline-variant bg-light-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              适配真实印刷与线上分发场景
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              导出高分辨率 PNG 位图，保持边缘锐利与高容错识别率。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">门店桌贴与点单立牌</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                选择「H 级 30% 容错」并搭配中心徽标，即使台卡反光或轻微磨损也能快速扫码直达。
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">个人名片与作品集官网</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                自定义品牌前景色与圆润码点风格，搭配底部短文案提示，与纸质名片视觉浑然一体。
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-3 p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">campaign</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">线下海报与活动物料</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                输出 640px 清晰画布，支持随时调整背景留白与码眼圆角，直接下载用于海报排版。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">
+          码匠 QRStudio · 免登录域名二维码工具
+        </span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">
+          所有二维码均在浏览器本地渲染生成，不上传任何域名或访问记录
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-3 rounded bg-ink text-on-ink shadow-lg">
+    <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="toast-message" data-design-text-token="label-lg" class="font-body text-label-lg">已保存高清二维码 PNG</span>
+  </div>
+
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="beautify-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="beautify-modal-title" aria-describedby="beautify-modal-desc" class="w-full max-w-2xl p-0 rounded-lg bg-light-surface text-light-on-surface border border-light-outline-variant shadow-xl backdrop:bg-ink/60">
+    <header class="flex items-start justify-between gap-4 px-6 py-5 border-b border-light-outline-variant">
+      <div class="flex flex-col gap-1">
+        <h2 id="beautify-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">美化二维码</h2>
+        <p id="beautify-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">调整配色方案、码点形状、中心徽标与底部文字，右侧实时查看效果。</p>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="关闭弹框" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <!-- Controls Column -->
+      <div class="md:col-span-7 flex flex-col gap-5">
+        <!-- Color Presets -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">预设配色</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-fg="#0F172A" data-bg="#FFFFFF" class="color-preset-btn inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="w-4 h-4 rounded-full bg-ink border border-light-outline-variant"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">深墨</span>
+            </button>
+            <button type="button" data-fg="#006948" data-bg="#FFFFFF" class="color-preset-btn inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="w-4 h-4 rounded-full bg-light-primary border border-light-outline-variant"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">翠绿</span>
+            </button>
+            <button type="button" data-fg="#9B3E3B" data-bg="#FFFFFF" class="color-preset-btn inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="w-4 h-4 rounded-full bg-light-tertiary border border-light-outline-variant"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">赤陶</span>
+            </button>
+            <button type="button" data-fg="#171D19" data-bg="#EFF5EF" class="color-preset-btn inline-flex items-center gap-2 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="w-4 h-4 rounded-full bg-light-surface-container-high border border-light-outline-variant"></span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">浅翠纸</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">前景色</span>
+              <input id="fg-color-input" type="color" value="#0F172A" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
+            </label>
+            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface">背景色</span>
+              <input id="bg-color-input" type="color" value="#FFFFFF" class="w-7 h-7 rounded cursor-pointer border-0 bg-transparent p-0">
+            </label>
+          </div>
+        </div>
+
+        <!-- Dot Shape -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">码点形态</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-dot-style="square" class="dot-style-btn px-3 py-2 rounded border border-light-primary bg-light-surface-container-low text-light-primary font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">经典直角</span>
+            </button>
+            <button type="button" data-dot-style="rounded" class="dot-style-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">圆润方块</span>
+            </button>
+            <button type="button" data-dot-style="dots" class="dot-style-btn px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">灵动圆点</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Icon & Error Correction -->
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">中心徽标</span>
+            <select id="center-icon-select" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              <option value="none">无徽标</option>
+              <option value="link">链接符号</option>
+              <option value="shield">认证盾牌</option>
+              <option value="star">星标徽章</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">容错等级</span>
+            <select id="ecc-select" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+              <option value="L">L (7%)</option>
+              <option value="M" selected>M (15%)</option>
+              <option value="Q">Q (25%)</option>
+              <option value="H">H (30% 推荐印刷)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Bottom Caption -->
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">底部提示文字（可选）</span>
+          <input id="caption-input" type="text" maxlength="24" placeholder="例如：扫码访问官方网站" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-container focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Live Mini Preview Column -->
+      <div class="md:col-span-5 flex flex-col items-center gap-3 p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">样式实时预览</span>
+        <div class="p-3 rounded bg-light-surface border border-light-outline-variant shadow-sm flex flex-col items-center gap-2">
+          <canvas id="modal-qr-canvas" width="180" height="180" class="w-44 h-44 block rounded-sm"></canvas>
+          <p id="modal-caption-preview" data-design-text-token="label-sm" class="hidden font-body text-label-sm text-light-on-surface text-center"></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant">
+      <button id="modal-reset-btn" type="button" class="px-4 py-2.5 rounded bg-light-surface text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">恢复默认</span>
+      </button>
+      <button id="modal-apply-btn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">应用样式</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      const defaultState = {
+        domain: 'https://studio.qrmaker.cn',
+        fgColor: '#0F172A',
+        bgColor: '#FFFFFF',
+        dotStyle: 'square',
+        centerIcon: 'none',
+        ecc: 'M',
+        caption: ''
+      };
+
+      let appliedState = { ...defaultState };
+      let draftState = {
+        ...defaultState,
+        fgColor: '#006948',
+        bgColor: '#FFFFFF',
+        dotStyle: 'rounded',
+        centerIcon: 'shield',
+        ecc: 'H',
+        caption: '扫码访问官网'
+      };
+
+      const form = document.getElementById('qr-form');
+      const domainInput = document.getElementById('domain-input');
+      const domainError = document.getElementById('domain-error');
+      const previewDomainLabel = document.getElementById('preview-domain-label');
+      const qrMetaBadge = document.getElementById('qr-meta-badge');
+      const mainCanvas = document.getElementById('qr-canvas');
+      const mainCaption = document.getElementById('qr-caption-preview');
+      const downloadBtn = document.getElementById('download-btn');
+      const beautifyBtn = document.getElementById('beautify-btn');
+
+      const modal = document.getElementById('beautify-modal');
+      const modalCanvas = document.getElementById('modal-qr-canvas');
+      const modalCaption = document.getElementById('modal-caption-preview');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalResetBtn = document.getElementById('modal-reset-btn');
+      const modalApplyBtn = document.getElementById('modal-apply-btn');
+
+      const fgColorInput = document.getElementById('fg-color-input');
+      const bgColorInput = document.getElementById('bg-color-input');
+      const centerIconSelect = document.getElementById('center-icon-select');
+      const eccSelect = document.getElementById('ecc-select');
+      const captionInput = document.getElementById('caption-input');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function normalizeDomain(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return 'https://' + trimmed;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function renderQRToCanvas(canvas, state, exportSize) {
+        const ctx = canvas.getContext('2d');
+        const size = exportSize || canvas.width;
+        if (canvas.width !== size || canvas.height !== size) {
+          canvas.width = size;
+          canvas.height = size;
+        }
+
+        ctx.fillStyle = state.bgColor;
+        ctx.fillRect(0, 0, size, size);
+
+        if (typeof qrcode === 'undefined') {
+          ctx.fillStyle = state.fgColor;
+          ctx.fillRect(size * 0.15, size * 0.15, size * 0.7, size * 0.7);
+          return;
+        }
+
+        const effectiveEcc = state.centerIcon !== 'none' && (state.ecc === 'L' || state.ecc === 'M') ? 'Q' : state.ecc;
+        const qr = qrcode(0, effectiveEcc);
+        qr.addData(state.domain);
+        qr.make();
+
+        const count = qr.getModuleCount();
+        const margin = Math.round(size * 0.06);
+        const cellSize = (size - margin * 2) / count;
+
+        ctx.fillStyle = state.fgColor;
+
+        const centerClearModules = state.centerIcon !== 'none' ? Math.floor(count * 0.22) : 0;
+        const centerStart = Math.floor((count - centerClearModules) / 2);
+        const centerEnd = centerStart + centerClearModules;
+
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (!qr.isDark(r, c)) continue;
+            if (centerClearModules > 0 && r >= centerStart && r < centerEnd && c >= centerStart && c < centerEnd) {
+              continue;
+            }
+            const x = margin + c * cellSize;
+            const y = margin + r * cellSize;
+            const isFinder =
+              (r < 7 && c < 7) ||
+              (r < 7 && c >= count - 7) ||
+              (r >= count - 7 && c < 7);
+
+            if (state.dotStyle === 'dots' && !isFinder) {
+              ctx.beginPath();
+              ctx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.42, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (state.dotStyle === 'rounded') {
+              drawRoundedRect(ctx, x + 0.3, y + 0.3, cellSize - 0.6, cellSize - 0.6, cellSize * 0.32);
+            } else {
+              ctx.fillRect(x, y, Math.ceil(cellSize), Math.ceil(cellSize));
+            }
+          }
+        }
+
+        if (state.centerIcon !== 'none') {
+          const badgeSize = size * 0.2;
+          const bx = (size - badgeSize) / 2;
+          const by = (size - badgeSize) / 2;
+          ctx.fillStyle = state.bgColor;
+          drawRoundedRect(ctx, bx - 4, by - 4, badgeSize + 8, badgeSize + 8, 12);
+          ctx.fillStyle = state.fgColor;
+          drawRoundedRect(ctx, bx, by, badgeSize, badgeSize, 10);
+
+          ctx.fillStyle = state.bgColor;
+          ctx.font = `700 ${Math.round(badgeSize * 0.52)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const symbolMap = { link: '↗', shield: '✓', star: '★' };
+          ctx.fillText(symbolMap[state.centerIcon] || 'QR', size / 2, size / 2 + 1);
+        }
+      }
+
+      function syncMainPreview() {
+        previewDomainLabel.textContent = appliedState.domain;
+        qrMetaBadge.textContent = `容错 ${appliedState.ecc} · 640px`;
+        renderQRToCanvas(mainCanvas, appliedState, 640);
+        if (appliedState.caption.trim()) {
+          mainCaption.textContent = appliedState.caption.trim();
+          mainCaption.classList.remove('hidden');
+        } else {
+          mainCaption.classList.add('hidden');
+        }
+      }
+
+      function syncModalControls() {
+        fgColorInput.value = draftState.fgColor;
+        bgColorInput.value = draftState.bgColor;
+        centerIconSelect.value = draftState.centerIcon;
+        eccSelect.value = draftState.ecc;
+        captionInput.value = draftState.caption;
+
+        document.querySelectorAll('.dot-style-btn').forEach((btn) => {
+          const active = btn.dataset.dotStyle === draftState.dotStyle;
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-surface-container-low', active);
+          btn.classList.toggle('text-light-primary', active);
+          btn.classList.toggle('border-light-outline-variant', !active);
+          btn.classList.toggle('bg-light-surface', !active);
+          btn.classList.toggle('text-light-on-surface', !active);
+        });
+
+        renderQRToCanvas(modalCanvas, draftState, 360);
+        if (draftState.caption.trim()) {
+          modalCaption.textContent = draftState.caption.trim();
+          modalCaption.classList.remove('hidden');
+        } else {
+          modalCaption.classList.add('hidden');
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const normalized = normalizeDomain(domainInput.value);
+        if (!normalized || !normalized.includes('.')) {
+          domainError.classList.remove('hidden');
+          domainInput.setAttribute('aria-invalid', 'true');
+          return;
+        }
+        domainError.classList.add('hidden');
+        domainInput.removeAttribute('aria-invalid');
+        domainInput.value = normalized;
+        appliedState.domain = normalized;
+        syncMainPreview();
+        showToast('已生成最新域名二维码');
+      });
+
+      document.querySelectorAll('.sample-domain-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.sampleDomain;
+          domainInput.value = val;
+          domainError.classList.add('hidden');
+          appliedState.domain = val;
+          syncMainPreview();
+        });
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        try {
+          const exportCanvas = document.createElement('canvas');
+          const hasCaption = appliedState.caption.trim().length > 0;
+          const qrSize = 640;
+          exportCanvas.width = qrSize;
+          exportCanvas.height = hasCaption ? qrSize + 56 : qrSize;
+          const eCtx = exportCanvas.getContext('2d');
+          eCtx.fillStyle = appliedState.bgColor;
+          eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+          const tempCanvas = document.createElement('canvas');
+          renderQRToCanvas(tempCanvas, appliedState, qrSize);
+          eCtx.drawImage(tempCanvas, 0, 0);
+
+          if (hasCaption) {
+            eCtx.fillStyle = appliedState.fgColor;
+            eCtx.font = '600 24px "Plus Jakarta Sans", "Noto Sans SC", sans-serif';
+            eCtx.textAlign = 'center';
+            eCtx.textBaseline = 'middle';
+            eCtx.fillText(appliedState.caption.trim(), qrSize / 2, qrSize + 24);
+          }
+
+          const host = appliedState.domain.replace(/^https?:\/\//, '').replace(/[^a-zA-Z0-9.-]/g, '_');
+          const link = document.createElement('a');
+          link.download = `qrcode-${host || 'domain'}.png`;
+          link.href = exportCanvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('已保存高清二维码 PNG');
+        } catch (err) {
+          showToast('已生成可保存的 PNG 图像');
+        }
+      });
+
+      beautifyBtn.addEventListener('click', () => {
+        draftState = { ...appliedState };
+        syncModalControls();
+        modal.showModal();
+      });
+
+      modalCloseBtn.addEventListener('click', () => modal.close());
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+      });
+
+      document.querySelectorAll('.color-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          draftState.fgColor = btn.dataset.fg;
+          draftState.bgColor = btn.dataset.bg;
+          syncModalControls();
+        });
+      });
+
+      fgColorInput.addEventListener('input', (e) => {
+        draftState.fgColor = e.target.value;
+        syncModalControls();
+      });
+
+      bgColorInput.addEventListener('input', (e) => {
+        draftState.bgColor = e.target.value;
+        syncModalControls();
+      });
+
+      document.querySelectorAll('.dot-style-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          draftState.dotStyle = btn.dataset.dotStyle;
+          syncModalControls();
+        });
+      });
+
+      centerIconSelect.addEventListener('change', (e) => {
+        draftState.centerIcon = e.target.value;
+        syncModalControls();
+      });
+
+      eccSelect.addEventListener('change', (e) => {
+        draftState.ecc = e.target.value;
+        syncModalControls();
+      });
+
+      captionInput.addEventListener('input', (e) => {
+        draftState.caption = e.target.value;
+        syncModalControls();
+      });
+
+      modalResetBtn.addEventListener('click', () => {
+        draftState = { ...defaultState, domain: appliedState.domain };
+        syncModalControls();
+      });
+
+      modalApplyBtn.addEventListener('click', () => {
+        appliedState = { ...draftState };
+        syncMainPreview();
+        modal.close();
+        showToast('已应用二维码美化样式');
+      });
+
+      syncMainPreview();
+      syncModalControls();
+      modal.showModal();
+    })();
+  </script>
+
+
+</body></html>
